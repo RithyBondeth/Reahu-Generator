@@ -4,21 +4,34 @@ import type { Block } from '~/types'
 
 const props = defineProps<{ block: Block, index: number, total: number }>()
 
-const { remove, duplicate, move } = useReadme()
+const { remove, duplicate, move, lastAddedId } = useReadme()
+
+const cardRef = useTemplateRef<HTMLElement>('cardRef')
+const isNewlyAdded = lastAddedId.value === props.block.id
 
 // Keep a new document scannable: the first block opens as the obvious starting
-// point and the rest stay one compact row away.
-const open = ref(props.index === 0)
+// point and the rest stay one compact row away — except a block the user just
+// added or duplicated, which opens immediately for editing.
+const open = ref(props.index === 0 || isNewlyAdded)
 const hasOpened = ref(open.value)
 const definition = computed(() => BLOCK_DEFINITIONS[props.block.type])
 
 watch(open, (isOpen) => {
   if (isOpen) hasOpened.value = true
 })
+
+onMounted(() => {
+  if (!isNewlyAdded) return
+  lastAddedId.value = null
+  cardRef.value?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+})
 </script>
 
 <template>
-  <div class="block-card">
+  <div
+    ref="cardRef"
+    class="block-card"
+  >
     <header class="flex items-center gap-2 px-2.5 py-2.5">
       <UIcon
         name="i-lucide-grip-vertical"

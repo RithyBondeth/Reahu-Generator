@@ -1,8 +1,16 @@
 <script setup lang="ts">
 const { undo, redo, canUndo, canRedo, reset } = useReadme()
+const toast = useToast()
 
-function confirmReset() {
-  if (window.confirm('Discard the current README and start over?')) reset()
+function resetDocument() {
+  reset()
+  toast.add({
+    title: 'Draft reset to starter blocks',
+    description: 'Changed your mind? You can restore your previous draft.',
+    icon: 'i-lucide-rotate-ccw',
+    color: 'neutral',
+    actions: [{ label: 'Undo', color: 'primary', variant: 'outline', onClick: () => undo() }]
+  })
 }
 </script>
 
@@ -39,7 +47,7 @@ function confirmReset() {
         variant="ghost"
         size="xs"
         aria-label="Reset"
-        @click="confirmReset"
+        @click="resetDocument"
       />
     </UTooltip>
   </div>

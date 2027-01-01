@@ -10,7 +10,9 @@ useSeoMeta({
 const route = useRoute()
 const router = useRouter()
 const toast = useToast()
-const { undo, redo, replace, persistenceError, invalidShare } = useReadme()
+const { blocks, undo, redo, replace, persistenceError, invalidShare } = useReadme()
+
+const mobilePane = ref<'edit' | 'preview'>('edit')
 
 watch(persistenceError, (failed) => {
   if (!failed) return
@@ -53,7 +55,8 @@ onMounted(async () => {
 // Registered at the page level so the shortcuts are scoped to the builder.
 defineShortcuts({
   meta_z: () => undo(),
-  meta_shift_z: () => redo()
+  meta_shift_z: () => redo(),
+  ctrl_y: () => redo()
 })
 </script>
 
@@ -86,16 +89,64 @@ defineShortcuts({
           </p>
         </div>
         <div class="builder-shortcuts">
+          <span><kbd>⌘ K</kbd> add block</span>
           <span><kbd>⌘ Z</kbd> undo</span>
           <span><kbd>drag</kbd> reorder</span>
         </div>
       </div>
 
+      <div
+        class="sticky top-14 z-30 mb-3 grid grid-cols-2 border border-default bg-default p-1 lg:hidden"
+        role="tablist"
+        aria-label="Builder view"
+      >
+        <button
+          type="button"
+          role="tab"
+          :aria-selected="mobilePane === 'edit'"
+          class="flex items-center justify-center gap-2 py-2 text-xs font-medium transition"
+          :class="mobilePane === 'edit' ? 'bg-elevated text-default' : 'text-dimmed hover:text-default'"
+          @click="mobilePane = 'edit'"
+        >
+          <UIcon
+            name="i-lucide-sliders-horizontal"
+            class="size-3.5"
+          />
+          Edit
+          <UBadge
+            :label="String(blocks.length)"
+            color="neutral"
+            variant="subtle"
+            size="sm"
+          />
+        </button>
+        <button
+          type="button"
+          role="tab"
+          :aria-selected="mobilePane === 'preview'"
+          class="flex items-center justify-center gap-2 py-2 text-xs font-medium transition"
+          :class="mobilePane === 'preview' ? 'bg-elevated text-default' : 'text-dimmed hover:text-default'"
+          @click="mobilePane = 'preview'"
+        >
+          <UIcon
+            name="i-lucide-eye"
+            class="size-3.5"
+          />
+          Preview
+        </button>
+      </div>
+
       <div class="builder-workspace">
-        <aside class="builder-sidebar">
+        <aside
+          class="builder-sidebar"
+          :class="mobilePane === 'edit' ? 'block' : 'hidden lg:block'"
+        >
           <BlockList />
         </aside>
-        <main class="builder-canvas">
+        <main
+          class="builder-canvas"
+          :class="mobilePane === 'preview' ? 'block' : 'hidden lg:block'"
+        >
           <ReadmePanel />
         </main>
       </div>

@@ -9,6 +9,11 @@ import type { Block, BlockType } from '~/types'
  */
 export function useBlockCollection() {
   const blocks = ref<Block[]>(starterBlocks())
+  /**
+   * ID of the most recently added or duplicated block, so its `BlockCard` can
+   * open and scroll into view immediately without an extra click.
+   */
+  const lastAddedId = ref<string | null>(null)
 
   // `deep` is required: editors mutate `block.props` in place rather than
   // replacing whole blocks, and a shallow watcher would miss every edit.
@@ -20,6 +25,7 @@ export function useBlockCollection() {
   function add(type: BlockType) {
     const block = createBlock(type)
     blocks.value.push(block)
+    lastAddedId.value = block.id
     return block
   }
 
@@ -31,7 +37,9 @@ export function useBlockCollection() {
     const index = blocks.value.findIndex(block => block.id === id)
     if (index === -1) return
 
-    blocks.value.splice(index + 1, 0, cloneBlock(blocks.value[index]!))
+    const copy = cloneBlock(blocks.value[index]!)
+    blocks.value.splice(index + 1, 0, copy)
+    lastAddedId.value = copy.id
   }
 
   function move(id: string, direction: -1 | 1) {
@@ -45,22 +53,31 @@ export function useBlockCollection() {
 
   function reset() {
     blocks.value = starterBlocks()
+    lastAddedId.value = null
+  }
+
+  /** Updates the whole document as a single undoable history step. */
+  function updateAll(nextBlocks: Block[]) {
+    blocks.value = JSON.parse(JSON.stringify(nextBlocks)) as Block[]
   }
 
   function replace(nextBlocks: Block[]) {
     // Template factories already mint fresh IDs. The JSON round-trip removes
     // reactive proxies when this is called with a document from elsewhere.
     blocks.value = JSON.parse(JSON.stringify(nextBlocks)) as Block[]
+    lastAddedId.value = null
     clearHistory()
   }
 
   return {
     blocks,
+    lastAddedId,
     add,
     remove,
     duplicate,
     move,
     reset,
+    updateAll,
     replace,
     undo,
     redo,

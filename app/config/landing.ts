@@ -1,3 +1,5 @@
+import { SITE_REPO_URL } from '~~/site.config'
+
 /** Copy for the marketing page, kept out of the template markup. */
 
 export const LANDING_HERO = {
@@ -30,7 +32,7 @@ export const LANDING_MAKER = {
   description: 'I built Reahu to make a polished developer profile feel less like formatting work and more like telling your story.',
   portfolioUrl: 'https://bondeth.dev',
   githubUrl: 'https://github.com/RithyBondeth',
-  repositoryUrl: 'https://github.com/RithyBondeth/Nuxt-Reahu-Generator'
+  repositoryUrl: SITE_REPO_URL
 }
 
 /**

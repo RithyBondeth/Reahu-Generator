@@ -93,6 +93,7 @@ async function copyShareLink() {
         size="xs"
         @click="copyMarkdown"
       />
+      <PublishModal />
       <UButton
         icon="i-lucide-download"
         label="README.md"
