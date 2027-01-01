@@ -46,7 +46,7 @@ const { data: socialProof } = await useFetch('/api/social-proof')
                 class="!rounded-sm"
               />
               <UButton
-                to="https://github.com/RithyBondeth/Nuxt-Reahu-Generator"
+                :to="LANDING_MAKER.repositoryUrl"
                 target="_blank"
                 label="View on GitHub"
                 icon="i-simple-icons-github"

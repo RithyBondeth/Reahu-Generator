@@ -16,7 +16,10 @@ const { blocks } = useReadme()
           size="sm"
         />
       </h2>
-      <HistoryControls />
+      <div class="flex items-center gap-1.5">
+        <ProfileSyncModal />
+        <HistoryControls />
+      </div>
     </div>
 
     <!--

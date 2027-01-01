@@ -1,5 +1,16 @@
-import { buildShareUrl, downloadMarkdown } from '~/core/document'
+import {
+  applyGitHubProfileToBlocks,
+  applyThemeToBlocks,
+  applyUsernameToBlocks,
+  buildShareUrl,
+  downloadJson,
+  downloadMarkdown,
+  fetchGitHubProfile,
+  parseBlocksJson,
+  serializeBlocksJson
+} from '~/core/document'
 import { renderReadme } from '~/core/render'
+import type { StatsTheme } from '~/types'
 
 /**
  * Single source of truth for the builder.
@@ -29,6 +40,29 @@ export const useReadme = createSharedComposable(() => {
 
   const shareUrl = () => buildShareUrl(collection.blocks.value)
   const download = (filename = 'README.md') => downloadMarkdown(filename, markdown.value)
+  const exportJson = (filename = 'profile.reahu.json') =>
+    downloadJson(filename, serializeBlocksJson(collection.blocks.value))
+
+  function importJson(raw: string): boolean {
+    const parsed = parseBlocksJson(raw)
+    if (!parsed) return false
+    collection.updateAll(parsed)
+    return true
+  }
+
+  function syncUsername(username: string) {
+    collection.updateAll(applyUsernameToBlocks(collection.blocks.value, username))
+  }
+
+  function syncTheme(theme: StatsTheme) {
+    collection.updateAll(applyThemeToBlocks(collection.blocks.value, theme))
+  }
+
+  async function prefillFromGitHub(username: string) {
+    const { profile, repos } = await fetchGitHubProfile(username)
+    collection.updateAll(applyGitHubProfileToBlocks(collection.blocks.value, profile, repos))
+    return profile
+  }
 
   return {
     ...collection,
@@ -36,6 +70,11 @@ export const useReadme = createSharedComposable(() => {
     markdown,
     persistenceError,
     shareUrl,
-    download
+    download,
+    exportJson,
+    importJson,
+    syncUsername,
+    syncTheme,
+    prefillFromGitHub
   }
 })

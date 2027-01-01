@@ -1,5 +1,6 @@
 export const SITE_NAME = 'Reahu Generator'
 export const SITE_URL = 'https://reahu-generator.vercel.app'
+export const SITE_REPO_URL = 'https://github.com/RithyBondeth/Reahu-Generator'
 export const SITE_DESCRIPTION = 'Compose a GitHub profile README from drag-and-drop blocks. Live preview, shareable links, and Markdown download — no account or server required.'
 export const SITE_OG_IMAGE = `${SITE_URL}/og-templates.png`
 

@@ -17,3 +17,7 @@ function downloadTextFile(
 export function downloadMarkdown(filename: string, contents: string): void {
   downloadTextFile(filename, contents, 'text/markdown;charset=utf-8')
 }
+
+export function downloadJson(filename: string, contents: string): void {
+  downloadTextFile(filename, contents, 'application/json;charset=utf-8')
+}
