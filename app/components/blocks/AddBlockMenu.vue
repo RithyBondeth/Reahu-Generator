@@ -62,6 +62,12 @@ watch(open, (isOpen) => {
   query.value = ''
   category.value = 'All'
 })
+
+defineShortcuts({
+  meta_k: () => {
+    open.value = !open.value
+  }
+})
 </script>
 
 <template>

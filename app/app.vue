@@ -3,6 +3,7 @@ import {
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_OG_IMAGE,
+  SITE_REPO_URL,
   SITE_URL
 } from '~~/site.config'
 
@@ -119,7 +120,7 @@ useSeoMeta({
             variant="ghost"
           />
           <UButton
-            to="https://github.com/RithyBondeth/Nuxt-Reahu-Generator"
+            :to="SITE_REPO_URL"
             target="_blank"
             icon="i-simple-icons-github"
             aria-label="Reahu on GitHub"
